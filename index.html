@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Luckiest+Guy&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animation.css">
+    <title>Welcome to The Golden Fur</title>
+</head>
+<body>
+    <!--
+      PAGE REVEAL OVERLAY
+      - Appears on every full page load/refresh.
+      - Two center-anchored skewed panels split outward to reveal the page.
+      - Modify colors/speed in CSS variables in style.css.
+    -->
+    <div class="page-reveal" id="pageReveal" aria-hidden="true">
+        <div class="reveal-panel reveal-left"></div>
+        <div class="reveal-panel reveal-right"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="brand stagger" data-stagger>Golden Fur</a>
+
+            <ul class="nav-links">
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Branches</a></li>
+                <li><a href="#">Packages &amp; Promos</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#" class="btn btn-outline">Sign In</a>
+                <a href="#" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <img src="images/herobg.png" alt="Hero Image" class="hero-image">
+
+    <main class="hero reveal-text fade-up">
+         <section class="section">
+        <div class="text-card">
+            <h3 class="reveal-text stagger" data-stagger id="TopP">Care as warm as</h3>
+            <h1 class="reveal-text stagger" data-animate data-stagger>Golden</h1>
+                  <h1 class="reveal-text stagger" data-animate data-stagger>Fur</h1>
+    <p class="reveal-text fade-up">Compassionate, expert veterinary care for your beloved companions.  Because every tail wag, purr, and nuzzle deserves the very best in health and wellness.</p>
+        </div>
+        <div class="branches">
+    <div class="branch-card fade-up">
+        <h2>📍 Makati</h2>
+    </div>
+
+    <div class="branch-card fade-up">
+        <h2>📍 Southwoods, Laguna</h2>
+    </div>
+</div>
+    </section>
+    
+    </main>
+
+
+    <div class="services" id="servicesSection">
+        <h1 class="serviceTitle">What we Offer</h1>
+
+        <!--
+          BRANCH SERVICE SWITCHER
+          - Click a button to switch visible services by branch.
+          - Default active branch is Makati.
+        -->
+        <div class="service-branch-switcher" role="tablist" aria-label="Branch Services">
+            <button class="service-branch-btn is-active" data-branch="makati" type="button">Makati</button>
+            <button class="service-branch-btn" data-branch="southwoods" type="button">Southwoods</button>
+        </div>
+
+        <!--
+          SERVICES OUTPUT CONTAINER
+          - JS injects cards here based on selected branch.
+          - Edit labels in `branchServices` inside script below.
+        -->
+        <div class="service-list" id="serviceList" aria-live="polite"></div>
+
+        <article class="service-details" id="serviceDetails" aria-live="polite">
+            <h3 class="service-details-title" id="serviceDetailsTitle">Select a service</h3>
+            <p class="service-details-text" id="serviceDetailsText">Click a service card to view its description.</p>
+        </article>
+
+    </div>
+
+    <!--
+      FEATURE STRIP SECTION (FULL WIDTH)
+      - Separate from .services/.service-details by request.
+      - Edit text and image paths directly per card below.
+    -->
+    <section class="feature-strip-section" aria-label="More service highlights">
+        <div class="feature-strip">
+            <article class="feature-strip-card">
+                <img src="images/herobg.png" alt="Premium grooming highlight" class="feature-strip-image" loading="lazy">
+                <div class="feature-strip-overlay"></div>
+                <div class="feature-strip-content">
+                    <div class="feature-strip-copy">
+                        <h3>Premium Grooming</h3>
+                        <p>Gentle coat care, trim styling, and wellness-focused grooming sessions.</p>
+                    </div>
+                    <!-- Right-side action button -->
+                    <button class="feature-strip-btn" type="button">View</button>
+                </div>
+            </article>
+
+            <article class="feature-strip-card">
+                <img src="images/logo.png" alt="Veterinary care highlight" class="feature-strip-image" loading="lazy">
+                <div class="feature-strip-overlay"></div>
+                <div class="feature-strip-content">
+                    <div class="feature-strip-copy">
+                        <h3>Veterinary Consults</h3>
+                        <p>Routine checkups and preventive care for healthier, happier pets.</p>
+                    </div>
+                    <!-- Right-side action button -->
+                    <button class="feature-strip-btn" type="button">View</button>
+                </div>
+            </article>
+
+            <article class="feature-strip-card">
+                <img src="images/herobg.png" alt="Day care highlight" class="feature-strip-image" loading="lazy">
+                <div class="feature-strip-overlay"></div>
+                <div class="feature-strip-content">
+                    <div class="feature-strip-copy">
+                        <h3>Trusted Day Care</h3>
+                        <p>Safe supervised play and rest while you’re away for the day.</p>
+                    </div>
+                    <!-- Right-side action button -->
+                    <button class="feature-strip-btn" type="button">View</button>
+                </div>
+            </article>
+
+            <article class="feature-strip-card">
+                <img src="images/logo.png" alt="Pet hotel highlight" class="feature-strip-image" loading="lazy">
+                <div class="feature-strip-overlay"></div>
+                <div class="feature-strip-content">
+                    <div class="feature-strip-copy">
+                        <h3>Comfort Pet Hotel</h3>
+                        <p>Clean cozy overnight boarding with attentive and loving support.</p>
+                    </div>
+                    <!-- Right-side action button -->
+                    <button class="feature-strip-btn" type="button">View</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!--
+      HOW BOOKING WORKS SECTION (STEPPER)
+      - Edit step labels in tabs and step content cards below.
+      - Shows one step at a time with Previous/Next controls.
+    -->
+    <section class="booking-flow" aria-label="How booking works">
+        <div class="booking-flow-inner">
+            <h2 class="booking-flow-title fade-up">How booking works</h2>
+            <p class="booking-flow-subtitle fade-up">Book in minutes with instant, fully automatic confirmation.</p>
+
+            <!-- Step tabs/progress row -->
+            <div class="booking-step-tabs" id="bookingStepTabs" role="tablist" aria-label="Booking steps progress">
+                <button class="booking-step-tab fade-up is-current" type="button" data-step="0">1. Pet</button>
+                <button class="booking-step-tab fade-up" type="button" data-step="1">2. Branch</button>
+                <button class="booking-step-tab fade-up" type="button" data-step="2">3. Service</button>
+                <button class="booking-step-tab fade-up" type="button" data-step="3">4. Groomer/Vet</button>
+                <button class="booking-step-tab fade-up" type="button" data-step="4">5. Payment</button>
+            </div>
+
+            <!-- One-step-at-a-time content -->
+            <div class="booking-step-stage">
+                <article class="booking-step-card is-active" data-step-panel="0">
+                    <div class="booking-step-number">1</div>
+                    <h3 class="booking-step-title fade-up">Pick your pet</h3>
+                    <p class="booking-step-text fade-up">Choose which pet profile you are booking for.</p>
+                </article>
+
+                <article class="booking-step-card" data-step-panel="1" hidden>
+                    <div class="booking-step-number">2</div>
+                    <h3 class="booking-step-title fade-up">Pick your branch</h3>
+                    <p class="booking-step-text fade-up">Select your preferred branch location before proceeding.</p>
+                </article>
+
+                <article class="booking-step-card" data-step-panel="2" hidden>
+                    <div class="booking-step-number">3</div>
+                    <h3 class="booking-step-title fade-up">Pick your service</h3>
+                    <p class="booking-step-text fade-up">Choose one of the four available services.</p>
+                
+
+                <article class="booking-step-card" data-step-panel="3" hidden>
+                    <div class="booking-step-number">4</div>
+                    <h3 class="booking-step-title fade-up">Pick groomer or vet</h3>
+                    <p class="booking-step-text fade-up" id="bookingStep4Text">
+                        Choose your preferred specialist, or select <strong>No preference</strong>.
+                    </p>
+                    <div class="booking-step-conditional-note fade-up" id="bookingStep4SkipNote" hidden>
+                        Step skipped automatically because selected service does not require groomer/vet selection.
+                    </div>
+                </article>
+
+                <article class="booking-step-card" data-step-panel="4" hidden>
+                    <div class="booking-step-number">5</div>
+                    <h3 class="booking-step-title fade-up">Payment</h3>
+                    <p class="booking-step-text fade-up">Complete payment securely and receive immediate booking confirmation.</p>
+                </article>
+            </div>
+
+            <!-- Stepper controls -->
+            <div class="booking-step-controls">
+                <button id="bookingPrevBtn" class="booking-step-ctrl booking-step-ctrl-prev" type="button" disabled>Previous</button>
+                <button id="bookingNextBtn" class="booking-step-ctrl booking-step-ctrl-next" type="button">Next</button>
+            </div>
+
+           
+        </div>
+    </section>
+
+    <!--
+      SCROLL STORY SECTION (POST-BOOKING COMPLEX INTERACTION)
+      - Left side: vertically scrolling image strip
+      - Right side: sticky text panel that changes when active image reaches trigger zone
+    -->
+    <section class="scroll-story" id="scrollStory" aria-label="Guided care journey">
+        <div class="scroll-story-inner">
+            <div class="scroll-story-left" aria-hidden="true">
+                <div class="scroll-story-strip" id="scrollStoryStrip">
+                    <article class="scroll-story-image-card is-active" data-story-index="0">
+                        <img src="images/herobg.png" alt="Initial consultation moment" loading="lazy">
+                    </article>
+                    <article class="scroll-story-image-card" data-story-index="1">
+                        <img src="images/logo.png" alt="Personalized care planning" loading="lazy">
+                    </article>
+                    <article class="scroll-story-image-card" data-story-index="2">
+                        <img src="images/herobg.png" alt="Treatment and follow-up" loading="lazy">
+                    </article>
+                    <article class="scroll-story-image-card" data-story-index="3">
+                        <img src="images/logo.png" alt="Long-term wellness support" loading="lazy">
+                    </article>
+                </div>
+            </div>
+
+            <div class="scroll-story-right">
+                <article class="scroll-story-copy is-active" data-story-copy="0">
+                    <p class="scroll-story-kicker">Step 01</p>
+                    <h3>Warm, attentive intake</h3>
+                    <p>We begin with a calm assessment so your pet feels safe while we understand history, behavior, and immediate needs.</p>
+                </article>
+
+                <article class="scroll-story-copy" data-story-copy="1" hidden>
+                    <p class="scroll-story-kicker">Step 02</p>
+                    <h3>Customized care mapping</h3>
+                    <p>Our team maps a tailored service path—from grooming to veterinary support—based on breed, age, and condition.</p>
+                </article>
+
+                <article class="scroll-story-copy" data-story-copy="2" hidden>
+                    <p class="scroll-story-kicker">Step 03</p>
+                    <h3>Precise, gentle execution</h3>
+                    <p>Every treatment is delivered with careful handling, clear updates, and quality checks at each milestone.</p>
+                </article>
+
+                <article class="scroll-story-copy" data-story-copy="3" hidden>
+                    <p class="scroll-story-kicker">Step 04</p>
+                    <h3>Ongoing wellness continuity</h3>
+                    <p>After the visit, we guide next steps and preventive routines to keep your companion healthy between appointments.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    
+    <script>
+        // Navbar now uses default styled background (no scroll-based toggling).
+
+
+        function prepareStaggerText(el) {
+            if (el.dataset.prepared === "true") return;
+
+            const text = el.textContent;
+            el.textContent = "";
+            const chars = [...text];
+            const center = (chars.length - 1) / 2;
+            const baseDelay = 45;
+            const direction = el.dataset.staggerDirection || "center";
+
+            chars.forEach((char, i) => {
+                const span = document.createElement("span");
+                span.className = "char";
+                span.textContent = char === " " ? "\u00A0" : char;
+
+                let delay = 0;
+                if (direction === "left") {
+                    delay = i * baseDelay;
+                } else if (direction === "right") {
+                    delay = (chars.length - 1 - i) * baseDelay;
+                } else {
+                    const distance = Math.abs(i - center);
+                    delay = Math.round(distance * baseDelay);
+                }
+
+                span.style.setProperty("--char-delay", `${delay}ms`);
+                el.appendChild(span);
+            });
+
+            el.dataset.prepared = "true";
+        }
+
+        function showStagger(el, restart = false) {
+            if (restart) {
+                el.classList.remove("is-visible");
+                void el.offsetWidth;
+            }
+            el.classList.add("is-visible");
+        }
+
+        document.querySelectorAll("[data-stagger]").forEach((el) => {
+            prepareStaggerText(el);
+            showStagger(el, true);
+        });
+
+        // Ensure navbar brand ("Golden Fur") always gets prepared and replayed on load.
+        const brandStagger = document.querySelector(".brand[data-stagger]");
+        if (brandStagger) {
+            prepareStaggerText(brandStagger);
+            showStagger(brandStagger, true);
+        }
+
+        // Shared observer: handles both stagger text and simple fade-up blocks.
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    if (entry.target.matches("[data-stagger]")) {
+                        showStagger(entry.target, true);
+                    }
+
+                    if (entry.target.classList.contains("fade-up")) {
+                        entry.target.classList.add("is-visible");
+                    }
+                }
+            });
+        }, { threshold: 0.35 });
+
+        // Observe stagger text elements and replay their character animation on entry.
+        document.querySelectorAll("[data-stagger]").forEach((el) => observer.observe(el));
+
+        // Observe fade-up elements and reveal/hide on viewport changes
+        // so animation replays when user scrolls out and back in.
+        const fadeReplayObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else {
+                    entry.target.classList.remove("is-visible");
+                }
+            });
+        }, { threshold: 0.22 });
+
+        document.querySelectorAll(".fade-up").forEach((el) => fadeReplayObserver.observe(el));
+
+        // Feature-strip scroll reveal observer:
+        // card 1 from right, card 2 from left, and so on (CSS handles direction via nth-child).
+        const featureRevealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                // Reversible reveal:
+                // - add .is-visible when card enters viewport
+                // - remove .is-visible when card leaves viewport
+                // This restores original off-screen position so animation replays on next scroll-in.
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else {
+                    entry.target.classList.remove("is-visible");
+                }
+            });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll(".feature-strip-card").forEach((card) => {
+            featureRevealObserver.observe(card);
+        });
+
+        /*
+          SERVICES DATA + RENDER LOGIC
+          - Add/edit services per branch here.
+          - Keys must match button data-branch values.
+        */
+        /*
+          SERVICE DATA
+          - You can swap `image` values with your own files later, e.g. "images/grooming.jpg".
+          - Current values use existing project images as safe placeholders.
+        */
+        const branchServices = {
+            makati: [
+                { name: "Grooming", image: "images/herobg.png", alt: "Grooming service", description: "Gentle bathing, coat trimming, nail clipping, ear cleaning, and styling to keep your pet clean, healthy, and comfortable." },
+                { name: "Veterinary", image: "images/logo.png", alt: "Veterinary service", description: "Comprehensive checkups, diagnostics, vaccinations, treatment plans, and expert medical care tailored to your pet’s needs." },
+                { name: "Day Care", image: "images/herobg.png", alt: "Day care service", description: "Safe, supervised daytime care with social play, feeding support, and rest time for pets while you’re away." },
+                { name: "Pet Hotel", image: "images/logo.png", alt: "Pet hotel service", description: "Comfortable overnight boarding with attentive staff, clean suites, routine care, and regular wellness monitoring." }
+            ],
+             southwoods: [
+                { name: "Grooming", image: "images/herobg.png", alt: "Grooming service", description: "Gentle bathing, coat trimming, nail clipping, ear cleaning, and styling to keep your pet clean, healthy, and comfortable." },
+                { name: "Day Care", image: "images/herobg.png", alt: "Day care service", description: "Safe, supervised daytime care with social play, feeding support, and rest time for pets while you’re away." },
+                { name: "Pet Hotel", image: "images/logo.png", alt: "Pet hotel service", description: "Comfortable overnight boarding with attentive staff, clean suites, routine care, and regular wellness monitoring." }
+            ]
+        };
+
+        const serviceListEl = document.getElementById("serviceList");
+        const serviceDetailsEl = document.getElementById("serviceDetails");
+        const serviceDetailsTitleEl = document.getElementById("serviceDetailsTitle");
+        const serviceDetailsTextEl = document.getElementById("serviceDetailsText");
+        const serviceBranchButtons = document.querySelectorAll(".service-branch-btn");
+
+        function setActiveServiceCard(activeCard) {
+            document.querySelectorAll(".service-card").forEach((card) => {
+                card.classList.remove("is-selected");
+            });
+            if (activeCard) activeCard.classList.add("is-selected");
+        }
+
+        function updateServiceDetails(service) {
+            if (!serviceDetailsTitleEl || !serviceDetailsTextEl || !service) return;
+            serviceDetailsTitleEl.textContent = service.name;
+            serviceDetailsTextEl.textContent = service.description || "No description available for this service yet.";
+
+            if (serviceDetailsEl) {
+                serviceDetailsEl.classList.remove("is-animating");
+                void serviceDetailsEl.offsetWidth;
+                serviceDetailsEl.classList.add("is-animating");
+            }
+        }
+
+        function renderBranchServices(branchKey) {
+            if (!serviceListEl || !branchServices[branchKey]) return;
+
+            serviceListEl.innerHTML = "";
+            const services = branchServices[branchKey];
+
+            services.forEach((service, index) => {
+                const card = document.createElement("article");
+                card.className = "service-card service-card-stagger";
+                card.style.setProperty("--card-delay", `${index * 90}ms`);
+
+                card.innerHTML = `
+                    <div class="service-card-image-wrap">
+                        <img src="${service.image}" alt="${service.alt}" class="service-card-image" loading="lazy">
+                    </div>
+                    <h3 class="service-card-title">${service.name}</h3>
+                `;
+
+                card.addEventListener("click", () => {
+                    setActiveServiceCard(card);
+                    updateServiceDetails(service);
+                });
+
+                serviceListEl.appendChild(card);
+
+                // Initial reveal pulse after render.
+                requestAnimationFrame(() => {
+                    card.classList.add("is-visible");
+                });
+
+                // Scroll-triggered replay for each service card:
+                // remove visibility when out of view, add again on re-enter.
+                if (typeof serviceCardReplayObserver !== "undefined") {
+                    serviceCardReplayObserver.observe(card);
+                }
+            });
+
+            // Auto-show first service details when branch changes.
+            if (services.length > 0) {
+                updateServiceDetails(services[0]);
+                const firstCard = serviceListEl.querySelector(".service-card");
+                setActiveServiceCard(firstCard);
+            }
+        }
+
+        // Button click handler to switch active branch + re-render cards.
+        serviceBranchButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const branchKey = btn.dataset.branch;
+                serviceBranchButtons.forEach((b) => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+                renderBranchServices(branchKey);
+            });
+        });
+
+        // Scroll replay observer for service cards.
+        const serviceCardReplayObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                } else {
+                    entry.target.classList.remove("is-visible");
+                }
+            });
+        }, { threshold: 0.22 });
+
+        // Default render on first load (Makati).
+        renderBranchServices("makati");
+
+        const featureStripCards = document.querySelectorAll(".feature-strip-card");
+
+        /*
+          BOOKING FLOW STEPPER LOGIC
+          - Shows one step card at a time.
+          - Updates tab states: completed/current/upcoming on every next/previous.
+          - Edit selectors/class names only if you also update matching HTML/CSS.
+        */
+        const bookingTabs = document.querySelectorAll(".booking-step-tab");
+        const bookingPanels = document.querySelectorAll("[data-step-panel]");
+        const bookingPrevBtn = document.getElementById("bookingPrevBtn");
+        const bookingNextBtn = document.getElementById("bookingNextBtn");
+        let bookingCurrentStep = 0;
+        let bookingSelectedService = "grooming"; // default selected service
+
+        function requiresSpecialistStep(serviceKey) {
+            // Step 4 only applies to Grooming or Veterinary.
+            return serviceKey === "grooming" || serviceKey === "veterinary";
+        }
+
+        function getNearestValidStep(stepIndex) {
+            // If step 4 is not required, skip index 3.
+            if (!requiresSpecialistStep(bookingSelectedService) && stepIndex === 3) {
+                return 4;
+            }
+            return stepIndex;
+        }
+
+        function updateBookingStepperUI() {
+            bookingCurrentStep = getNearestValidStep(bookingCurrentStep);
+            bookingTabs.forEach((tab, index) => {
+                tab.classList.remove("is-current", "is-complete");
+
+                if (index < bookingCurrentStep) {
+                    tab.classList.add("is-complete");
+                } else if (index === bookingCurrentStep) {
+                    tab.classList.add("is-current");
+                }
+            });
+
+            bookingPanels.forEach((panel, index) => {
+                const isActive = index === bookingCurrentStep;
+                panel.hidden = !isActive;
+                panel.classList.toggle("is-active", isActive);
+            });
+
+            if (bookingPrevBtn) {
+                bookingPrevBtn.disabled = bookingCurrentStep === 0;
+            }
+
+            if (bookingNextBtn) {
+                bookingNextBtn.textContent = bookingCurrentStep === bookingPanels.length - 1 ? "Finish" : "Next";
+            }
+
+            // Toggle Step 4 conditional note visibility.
+            const step4SkipNote = document.getElementById("bookingStep4SkipNote");
+            if (step4SkipNote) {
+                step4SkipNote.hidden = requiresSpecialistStep(bookingSelectedService);
+            }
+        }
+
+        if (bookingPrevBtn) {
+            bookingPrevBtn.addEventListener("click", () => {
+                if (bookingCurrentStep > 0) {
+                    bookingCurrentStep -= 1;
+
+                    // If stepping back lands on specialist step but it's not required, go one step back again.
+                    if (bookingCurrentStep === 3 && !requiresSpecialistStep(bookingSelectedService)) {
+                        bookingCurrentStep = 2;
+                    }
+
+                    updateBookingStepperUI();
+                }
+            });
+        }
+
+        if (bookingNextBtn) {
+            bookingNextBtn.addEventListener("click", () => {
+                if (bookingCurrentStep < bookingPanels.length - 1) {
+                    bookingCurrentStep += 1;
+
+                    // If specialist step is not required, jump directly from Step 3 to Step 5.
+                    if (bookingCurrentStep === 3 && !requiresSpecialistStep(bookingSelectedService)) {
+                        bookingCurrentStep = 4;
+                    }
+
+                    updateBookingStepperUI();
+                }
+            });
+        }
+
+        // Service selector in Step 3 controls whether Step 4 is required.
+        const bookingServiceOptionButtons = document.querySelectorAll(".booking-service-option");
+        bookingServiceOptionButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                bookingSelectedService = btn.dataset.service || "grooming";
+
+                bookingServiceOptionButtons.forEach((b) => b.classList.remove("is-selected"));
+                btn.classList.add("is-selected");
+
+                // If user is on step 4 and this service doesn't require it, move to payment.
+                if (bookingCurrentStep === 3 && !requiresSpecialistStep(bookingSelectedService)) {
+                    bookingCurrentStep = 4;
+                }
+
+                updateBookingStepperUI();
+            });
+        });
+
+        // Optional: allow clicking a tab to jump directly to that step.
+        bookingTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                const stepIndex = Number(tab.dataset.step);
+                if (!Number.isNaN(stepIndex)) {
+                    bookingCurrentStep = stepIndex;
+                    updateBookingStepperUI();
+                }
+            });
+        });
+
+        // Initial paint.
+        updateBookingStepperUI();
+
+        /*
+          SCROLL STORY INTERACTION
+          - Active left image changes based on which card is nearest trigger zone.
+          - Right sticky copy updates when active image index changes.
+        */
+        const scrollStorySection = document.getElementById("scrollStory");
+        const scrollStoryImageCards = scrollStorySection
+            ? scrollStorySection.querySelectorAll(".scroll-story-image-card")
+            : [];
+        const scrollStoryCopies = scrollStorySection
+            ? scrollStorySection.querySelectorAll(".scroll-story-copy")
+            : [];
+        let activeStoryIndex = 0;
+
+        function setActiveStory(index) {
+            if (index === activeStoryIndex) return;
+            activeStoryIndex = index;
+
+            scrollStoryImageCards.forEach((card, i) => {
+                card.classList.toggle("is-active", i === index);
+            });
+
+            scrollStoryCopies.forEach((copy, i) => {
+                const isActive = i === index;
+                copy.hidden = !isActive;
+                copy.classList.toggle("is-active", isActive);
+            });
+        }
+
+        function updateScrollStoryByViewportPosition() {
+            if (!scrollStorySection || !scrollStoryImageCards.length) return;
+
+            const triggerY = window.innerHeight * 0.42;
+            let nearestIndex = 0;
+            let nearestDistance = Number.POSITIVE_INFINITY;
+
+            scrollStoryImageCards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const cardCenterY = rect.top + rect.height / 2;
+                const distance = Math.abs(cardCenterY - triggerY);
+
+                if (distance < nearestDistance) {
+                    nearestDistance = distance;
+                    nearestIndex = index;
+                }
+            });
+
+            setActiveStory(nearestIndex);
+        }
+
+        if (scrollStorySection && scrollStoryImageCards.length && scrollStoryCopies.length) {
+            const scrollStoryObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        updateScrollStoryByViewportPosition();
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            scrollStoryObserver.observe(scrollStorySection);
+            window.addEventListener("scroll", updateScrollStoryByViewportPosition, { passive: true });
+            window.addEventListener("resize", updateScrollStoryByViewportPosition);
+            updateScrollStoryByViewportPosition();
+        }
+
+        // Collapse all expanded feature cards (keeps page scroll enabled).
+        function collapseExpandedFeatureCards() {
+            featureStripCards.forEach((card) => card.classList.remove("is-expanded"));
+        }
+
+        featureStripCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                const alreadyExpanded = card.classList.contains("is-expanded");
+                collapseExpandedFeatureCards();
+
+                // Toggle clicked card to bigger in-place state.
+                if (!alreadyExpanded) {
+                    card.classList.add("is-expanded");
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                collapseExpandedFeatureCards();
+            }
+        });
+
+        window.addEventListener("load", () => {
+            // Ensure above-the-fold stagger elements animate on initial render.
+            document.querySelectorAll("[data-stagger]").forEach((el) => showStagger(el, true));
+
+            // Explicitly replay navbar brand stagger each refresh/load.
+            if (brandStagger) {
+                showStagger(brandStagger, true);
+            }
+
+            // Ensure above-the-fold fade-up elements become visible on initial render.
+            // Replay behavior is still handled by fadeReplayObserver on scroll.
+            document.querySelectorAll(".fade-up").forEach((el) => el.classList.add("is-visible"));
+
+            /*
+              PAGE REVEAL START
+              - Force replay each refresh by toggling `is-active` after load.
+              - Timing can be tuned in CSS (`--reveal-duration`, `--reveal-delay`).
+            */
+            const reveal = document.getElementById("pageReveal");
+            if (reveal) {
+                requestAnimationFrame(() => {
+                    reveal.classList.add("is-active");
+                });
+
+                // Optional cleanup class after animation finishes.
+                const totalDuration = 1200; // keep in sync with CSS duration+delay if you adjust there
+                setTimeout(() => {
+                    reveal.classList.add("is-done");
+                }, totalDuration);
+            }
+        });
+    </script>
+</body>
+</html>

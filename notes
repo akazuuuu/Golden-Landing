@@ -1,0 +1,7 @@
+How to apply this to any future text:
+
+Add class="stagger" and data-stagger to the element.
+Put plain text inside the element (not nested HTML tags for best results).
+Example:
+<h2 class="stagger" data-stagger>Your New Text</h2>
+<p class="stagger" data-stagger>Another sentence here</p>

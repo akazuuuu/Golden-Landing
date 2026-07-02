@@ -1,0 +1,34 @@
+- [x] Update hero layout to left side of screen in `style.css`
+- [x] Redesign `.text-card` with premium themed styling
+- [x] Improve hero typography hierarchy and readability
+- [x] Add subtle accent animation compatible with existing stagger effect
+- [x] Add responsive refinements for mobile/tablet
+- [x] Add stagger direction controls for branch labels in `index.html` script
+- [x] Apply opposite stagger directions to Makati and Laguna headings
+- [x] Verify branch stagger behavior and mark completion
+- [x] Add refresh reveal overlay markup to `index.html`
+- [x] Add split-open keyframes in `animation.css`
+- [x] Add skewed panel overlay styling in `style.css`
+- [x] Add JS hook to trigger overlay animation every refresh
+- [ ] Verify reveal + existing stagger/fade behavior and mark completion
+- [x] Add services branch selector buttons (Makati, Southwoods) in `index.html`
+- [x] Add dynamic services list container and commented JS toggle logic in `index.html`
+- [x] Add themed styles for services buttons/list/cards in `style.css`
+- [x] Improve services section visual design and spacing
+- [x] Lower services heading position
+- [x] Add service images in cards with commented data structure
+- [x] Add card stagger reveal on branch switch clicks
+- [ ] Verify updated services UX/animation behavior and mark completion
+- [x] Constrain and center `.services` container for better screen fit
+- [x] Make service cards smaller by reducing grid min width and card padding
+- [x] Tighten service card image/title sizing
+- [x] Improve responsive behavior for small screens
+- [ ] Add service details panel container below service cards in `index.html`
+- [ ] Add service descriptions in `branchServices` data
+- [ ] Add click behavior to show selected service description
+- [ ] Auto-show first service description on branch switch
+- [ ] Add styles for service details panel in `style.css`
+- [x] Add post-booking complex scroll interaction section in `index.html` (left image strip + right sticky text panel)
+- [x] Add styling in `style.css` for sticky split layout, scrolling strip behavior, and text transition states
+- [x] Add JS logic in `index.html` to sync active text with image trigger position during scroll
+- [ ] Verify scroll interaction behavior and mark completion

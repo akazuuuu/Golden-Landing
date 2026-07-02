@@ -1,0 +1,74 @@
+/* STAGGER for hero*/
+
+.stagger {
+    opacity: 1;
+}
+
+.stagger .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 550ms ease, transform 550ms ease;
+    transition-delay: var(--char-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.stagger.is-visible .char {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* fade up */
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Services card stagger reveal (replays on each branch switch) */
+.service-card-stagger {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    transition:
+        opacity 420ms ease,
+        transform 420ms ease;
+    transition-delay: var(--card-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.service-card-stagger.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================================
+   PAGE REVEAL: TWO SKEWED SHAPES SPLIT FROM CENTER
+   You can modify:
+   - duration/easing in style.css variables
+   - skew amount in style.css
+   ========================================================= */
+
+@keyframes revealSplitLeft {
+    0% {
+        transform: translateX(0) skewX(var(--reveal-skew, -10deg));
+    }
+    100% {
+        transform: translateX(-115%) skewX(var(--reveal-skew, -10deg));
+    }
+}
+
+@keyframes revealSplitRight {
+    0% {
+        transform: translateX(0) skewX(calc(var(--reveal-skew, -10deg) * -1));
+    }
+    100% {
+        transform: translateX(115%) skewX(calc(var(--reveal-skew, -10deg) * -1));
+    }
+}
